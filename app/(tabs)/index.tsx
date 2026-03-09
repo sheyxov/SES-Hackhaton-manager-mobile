@@ -9,13 +9,17 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { getHackathons } from "@/services/data.service";
+import { mongoService } from "@/services/mongodb.service";
 import { useRole } from "@/hooks/useRole";
+import { useTheme } from "@/contexts/ThemeContext";
 import { canManageHackathons, canManageUsers, canCreateHackathon } from "@/utils/rbac";
 import type { Hackathon } from "@/types/models";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function HomeScreen() {
   const router = useRouter();
   const { roleSlug } = useRole();
+  const { isDark, setMode } = useTheme();
   const [hackathons, setHackathons] = useState<Hackathon[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -26,11 +30,18 @@ export default function HomeScreen() {
     fetch('http://127.0.0.1:7608/ingest/dc845c4d-7102-4711-a8f1-555bb84dada4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b5ff6e'},body:JSON.stringify({sessionId:'b5ff6e',location:'index.tsx:load:entry',message:'load started',data:{},timestamp:Date.now(),hypothesisId:'A'})}).catch(()=>{});
     // #endregion
     try {
-      const h = await getHackathons();
-      // #region agent log
-      fetch('http://127.0.0.1:7608/ingest/dc845c4d-7102-4711-a8f1-555bb84dada4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b5ff6e'},body:JSON.stringify({sessionId:'b5ff6e',location:'index.tsx:load:afterFetch',message:'hackathons loaded',data:{hackathonsLength:h?.length??-1},timestamp:Date.now(),hypothesisId:'B'})}).catch(()=>{});
-      // #endregion
-      setHackathons(h);
+      // Try to fetch from MongoDB first, fallback to SQLite
+      const mongoResult = await mongoService.getHackathons();
+      if (mongoResult.success && mongoResult.data?.length > 0) {
+        setHackathons(mongoResult.data as any);
+      } else {
+        // Fallback to SQLite
+        const h = await getHackathons();
+        // #region agent log
+        fetch('http://127.0.0.1:7608/ingest/dc845c4d-7102-4711-a8f1-555bb84dada4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b5ff6e'},body:JSON.stringify({sessionId:'b5ff6e',location:'index.tsx:load:afterFetch',message:'hackathons loaded',data:{hackathonsLength:h?.length??-1},timestamp:Date.now(),hypothesisId:'B'})}).catch(()=>{});
+        // #endregion
+        setHackathons(h);
+      }
       setLoading(false);
       setRefreshing(false);
     } catch (err) {
@@ -78,14 +89,28 @@ export default function HomeScreen() {
               Hackathonları seçin
             </Text>
           </View>
-          {showAdmin && (
+          <View className="flex-row gap-2">
+            {/* Theme Toggle Button */}
             <TouchableOpacity
-              onPress={() => router.push("/admin")}
-              className="rounded-xl bg-slate-700 px-4 py-2 dark:bg-slate-600"
+              onPress={() => setMode(isDark ? "light" : "dark")}
+              className="rounded-lg bg-slate-200 p-2 dark:bg-slate-700"
+              activeOpacity={0.7}
             >
-              <Text className="font-medium text-white">İdarəetmə</Text>
+              <Ionicons
+                name={isDark ? "sunny" : "moon"}
+                size={24}
+                color={isDark ? "#fbbf24" : "#1e293b"}
+              />
             </TouchableOpacity>
-          )}
+            {showAdmin && (
+              <TouchableOpacity
+                onPress={() => router.push("/admin")}
+                className="rounded-xl bg-slate-700 px-4 py-2 dark:bg-slate-600"
+              >
+                <Text className="font-medium text-white">İdarəetmə</Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
         {roleHint ? (
           <View className="mt-2 rounded-xl bg-primary/10 border border-primary/30 px-3 py-2">
