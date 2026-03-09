@@ -8,32 +8,56 @@ React Native (Expo) mobile app for a government hackathon. Unites the innovation
 - **Expo Router** (file-based routing)
 - **NativeWind** (Tailwind for RN)
 - **SQLite** (Local database for data persistence)
+- **MongoDB Atlas** (Backend database)
+- **Node.js/Express** (Backend API)
 - **Google Gemini API** (AI Chatbot)
 - **react-native-maps** (Ecosystem map)
 
+## ✨ New Features
+
+### Dark/Light Mode
+- Theme toggle button (sun/moon icon) on home page
+- Theme preference persisted to device storage
+- Supports light and dark modes with Tailwind dark classes
+
+### MongoDB Integration
+- Real-time data from MongoDB Atlas
+- Backend REST API for secure data access
+- Home page displays hackathons from MongoDB
+- Fallback to SQLite if backend unavailable
+
 ## Setup
 
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
+### 1. Install dependencies
+```bash
+npm install
+```
 
-2. **Environment Configuration**
-   Create a `.env` file in the project root:
-   ```bash
-   EXPO_PUBLIC_GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
-   ```
-   - Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/)
-   - Click "Get API key" → "Create API key in new project"
-   - Copy the key and paste it in `.env`
+### 2. Environment Configuration
+Create a `.env` file in the project root:
+```bash
+EXPO_PUBLIC_GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+EXPO_PUBLIC_MONGODB_URI=mongodb+srv://...
+EXPO_PUBLIC_API_URL=http://172.17.0.1:3000
+```
 
-3. **Assets** (Optional)
-   - Add `assets/icon.png`, `assets/splash-icon.png`, `assets/adaptive-icon.png` (or remove references from `app.json`)
+### 3. Setup MongoDB Backend
 
-4. **Start the app**
-   ```bash
-   npx expo start
-   ```
+In a separate terminal:
+```bash
+cd backend
+npm install
+npm start
+```
+
+The backend will connect to MongoDB Atlas and serve API endpoints on `http://localhost:3000`.
+
+See [MONGODB_SETUP.md](./MONGODB_SETUP.md) for detailed configuration.
+
+### 4. Start the mobile app
+```bash
+npm start
+```
 
 ## Running the Mobile App
 
@@ -48,6 +72,7 @@ React Native (Expo) mobile app for a government hackathon. Unites the innovation
 npx expo start --android
 ```
 Requires Android Studio and emulator setup.
+
 
 ### Via iOS Simulator (Mac only)
 ```bash
