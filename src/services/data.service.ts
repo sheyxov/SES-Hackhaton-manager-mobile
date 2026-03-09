@@ -57,7 +57,7 @@ export async function updateHackathon(id: string, data: Partial<{
 }>): Promise<void> {
   const db = await getDb();
   const fields: string[] = [];
-  const values: unknown[] = [];
+  const values: (string | number | null)[] = [];
   if (data.name !== undefined) { fields.push("name = ?"); values.push(data.name); }
   if (data.description !== undefined) { fields.push("description = ?"); values.push(data.description); }
   if (data.start_date !== undefined) { fields.push("start_date = ?"); values.push(data.start_date); }

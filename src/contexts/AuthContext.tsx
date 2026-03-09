@@ -60,14 +60,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const sess = await authService.getSession();
-    if (!sess) {
+    if (!sess || !sess.user) {
       setState({ ...initialState, loading: false });
       return;
     }
     const profile = await getProfileById(sess.user.id);
     setState({
-      user: sess.user,
-      session: { user: sess.user },
+      user: sess.user || null,
+      session: sess.user ? { user: sess.user } : null,
       profile,
       roleSlug: sess.roleSlug,
       loading: false,
