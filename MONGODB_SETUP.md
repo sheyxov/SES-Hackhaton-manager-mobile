@@ -53,12 +53,14 @@ The backend will:
 In a separate terminal:
 
 ```bash
-npm start
+npx expo start --offline
 ```
+
+**Note:** Use `--offline` flag to avoid Expo CLI network validation errors. The app will still connect to the backend API on the local network.
 
 The mobile app will:
 - Load environment variables from `.env`
-- Connect to the backend API at `http://localhost:3000`
+- Connect to the backend API at `http://172.17.0.1:3000`
 - Display MongoDB data in the home page
 
 ## API Endpoints
@@ -161,38 +163,57 @@ PORT=3000
 ### Test Backend API
 ```bash
 # Health check
-curl http://localhost:3000/health
+curl http://172.17.0.1:3000/health
 
 # Get hackathons
-curl http://localhost:3000/api/hackathons | jq
+curl http://172.17.0.1:3000/api/hackathons | jq
 
 # Get specific hackathon
-curl http://localhost:3000/api/hackathons/69ad6b50bd25c09151e3e900
+curl http://172.17.0.1:3000/api/hackathons/69ad6b50bd25c09151e3e900
 ```
 
 ### Test Mobile App
 1. Start backend server: `cd backend && npm start`
-2. Start mobile app: `npm start`
-3. Open with Expo Go (iOS Camera or Android Expo app)
+2. Start mobile app: `npx expo start --offline`
+3. Scan the QR code with Expo Go (iOS Camera app or Android Expo app)
 4. Home page should display hackathons from MongoDB
-5. Click sun/moon icon to toggle theme (persists across reloads)
+5. Click sun/moon icon to toggle between light/dark theme
+6. Theme selection persists when app is closed and reopened
+
+**Expected Result:**
+- ✅ Backend health check responds with status: "OK"
+- ✅ Hackathons API returns data from MongoDB
+- ✅ Mobile app displays 2 hackathons on home page
+- ✅ Theme toggle button works and persists
 
 ## Troubleshooting
+
+### Expo fetch error on startup
+**Problem:** `TypeError: fetch failed` when running `npx expo start`
+
+**Solution:** Use offline mode to skip network validation:
+```bash
+npx expo start --offline
+```
+This disables Expo's internet connectivity check but the app still connects to the backend API.
 
 ### Backend connection fails
 - Verify MongoDB Atlas URI in `backend/.env`
 - Check internet connection
 - Ensure MongoDB cluster is accessible
+- Test with: `curl http://172.17.0.1:3000/health`
 
 ### Mobile app doesn't fetch data
-- Verify backend is running on `http://localhost:3000`
-- Check `EXPO_PUBLIC_API_URL` in `.env`
-- View console logs in Expo Go
+- Verify backend is running: `ps aux | grep "node server.js"`
+- Check backend logs for errors
+- Verify `EXPO_PUBLIC_API_URL=http://172.17.0.1:3000` in `.env`
+- View console logs in Expo Go (shake device → View logs)
 
 ### Theme not persisting
 - Clear app storage in Expo Go settings
 - Check AsyncStorage permissions
 - Verify ThemeContext is properly initialized
+- Reload app with `r` in Expo terminal
 
 ## File Structure
 
