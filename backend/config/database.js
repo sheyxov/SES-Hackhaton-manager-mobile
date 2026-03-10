@@ -5,7 +5,12 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://12535_db_user:u3LuRzXk
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(MONGO_URI);
+    console.log('🔌 Connecting to MongoDB...');
+    await mongoose.connect(MONGO_URI, {
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+    });
     console.log('✅ Mongoose connected to MongoDB');
     return mongoose;
   } catch (error) {
