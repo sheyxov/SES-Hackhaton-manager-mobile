@@ -20,13 +20,13 @@ export function Button({
   const base = "rounded-xl py-3 px-4 items-center justify-center";
   const variants = {
     primary: "bg-primary active:bg-primary-dark",
-    secondary: "bg-slate-600 active:bg-slate-700 dark:bg-slate-500 dark:active:bg-slate-600",
+    secondary: "bg-slate-600 active:bg-slate-700",
     outline: "border-2 border-primary bg-transparent",
   };
   const textVariants = {
     primary: "text-white font-semibold",
     secondary: "text-white font-semibold",
-    outline: "text-primary font-semibold dark:text-primary",
+    outline: "text-primary font-semibold",
   };
 
   return (

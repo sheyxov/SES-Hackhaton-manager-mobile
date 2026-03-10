@@ -139,88 +139,88 @@ export default function AdminHackathonEditScreen() {
   if (!canManageHackathons(roleSlug) && !canCreateHackathon(roleSlug)) return null;
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <View className="flex-1 items-center justify-center bg-slate-50">
         <ActivityIndicator size="large" color="#3b82f6" />
       </View>
     );
   }
 
   return (
-    <ScrollView className="flex-1 bg-slate-50 dark:bg-slate-900" contentContainerStyle={{ padding: 16 }}>
-      <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Ad</Text>
+    <ScrollView className="flex-1 bg-slate-50" contentContainerStyle={{ padding: 16 }}>
+      <Text className="mb-1 text-sm font-medium text-slate-600">Ad</Text>
       <TextInput
         value={name}
         onChangeText={setName}
         placeholder="Hackathon adı"
-        className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+        className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
         placeholderTextColor="#94a3b8"
       />
 
       {!nameOnlyEdit && (
         <>
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Təsvir / Bio</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Təsvir / Bio</Text>
           <TextInput
             value={description}
             onChangeText={setDescription}
             placeholder="Təsvir"
             multiline
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Yer</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Yer</Text>
           <TextInput
             value={location}
             onChangeText={setLocation}
             placeholder="Məs: Bakı, Azərbaycan"
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Başlanğıc vaxtı</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Başlanğıc vaxtı</Text>
           <TextInput
             value={startDate}
             onChangeText={setStartDate}
             placeholder="YYYY-MM-DDTHH:mm"
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Bitmə vaxtı</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Bitmə vaxtı</Text>
           <TextInput
             value={endDate}
             onChangeText={setEndDate}
             placeholder="YYYY-MM-DDTHH:mm"
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Enlik (xəritədə yer)</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Enlik (xəritədə yer)</Text>
           <TextInput
             value={latitude}
             onChangeText={setLatitude}
             placeholder="40.4093"
             keyboardType="decimal-pad"
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">Uzunluq (xəritədə yer)</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">Uzunluq (xəritədə yer)</Text>
           <TextInput
             value={longitude}
             onChangeText={setLongitude}
             placeholder="49.8671"
             keyboardType="decimal-pad"
-            className="mb-4 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-4 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
 
-          <Text className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-400">İkon (emoji və ya URL)</Text>
+          <Text className="mb-1 text-sm font-medium text-slate-600">İkon (emoji və ya URL)</Text>
           <TextInput
             value={iconUrl}
             onChangeText={setIconUrl}
             placeholder="🏆"
-            className="mb-6 rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="mb-6 rounded-xl border border-slate-300 bg-white p-3"
             placeholderTextColor="#94a3b8"
           />
         </>

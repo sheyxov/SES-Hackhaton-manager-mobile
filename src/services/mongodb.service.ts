@@ -1,5 +1,6 @@
 /**
  * MongoDB service - Fetch data from backend API
+ * Features: Timeout handling, error reporting (no fallback)
  */
 import axios, { AxiosInstance } from "axios";
 
@@ -13,11 +14,12 @@ interface MongoDBResponse<T> {
 
 class MongoDBService {
   private axiosInstance: AxiosInstance;
+  private isApiAvailable: boolean = false;
 
   constructor() {
     this.axiosInstance = axios.create({
       baseURL: API_BASE_URL,
-      timeout: 30000,
+      timeout: 10000,
       headers: {
         "Content-Type": "application/json",
       },
@@ -25,31 +27,55 @@ class MongoDBService {
   }
 
   /**
+   * Health check - verify API is running
+   */
+  async healthCheck(): Promise<boolean> {
+    try {
+      const response = await this.axiosInstance.get("/health", {
+        timeout: 5000,
+      });
+      this.isApiAvailable = response.status === 200;
+      return this.isApiAvailable;
+    } catch (error) {
+      this.isApiAvailable = false;
+      return false;
+    }
+  }
+
+  /**
    * Fetch hackathons from backend API connected to MongoDB
    */
   async getHackathons() {
     try {
+      // Check if API is available
+      if (!this.isApiAvailable) {
+        const isHealthy = await this.healthCheck();
+        if (!isHealthy) {
+          throw new Error(
+            "Backend API not available. Make sure backend server is running on " +
+            API_BASE_URL
+          );
+        }
+      }
+
       const response = await this.axiosInstance.get<MongoDBResponse<any>>(
         "/api/hackathons"
       );
-      
+
       if (response.data.success && response.data.data) {
         return {
           success: true,
           data: response.data.data,
         };
       }
-      
-      return {
-        success: false,
-        error: "Failed to fetch hackathons",
-        data: [],
-      };
+
+      throw new Error(response.data.error || "Failed to fetch hackathons");
     } catch (error) {
-      console.error("Error fetching hackathons from API:", error);
+      const errorMsg = error instanceof Error ? error.message : "Unknown error";
+      console.error("Failed to fetch hackathons from MongoDB:", errorMsg);
       return {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: errorMsg,
         data: [],
       };
     }
@@ -60,27 +86,32 @@ class MongoDBService {
    */
   async getTeams() {
     try {
+      const isHealthy = await this.healthCheck();
+      if (!isHealthy) {
+        throw new Error(
+          "Backend API not available. Make sure backend server is running on " +
+          API_BASE_URL
+        );
+      }
+
       const response = await this.axiosInstance.get<MongoDBResponse<any>>(
         "/api/teams"
       );
-      
+
       if (response.data.success && response.data.data) {
         return {
           success: true,
           data: response.data.data,
         };
       }
-      
-      return {
-        success: false,
-        error: "Failed to fetch teams",
-        data: [],
-      };
+
+      throw new Error(response.data.error || "Failed to fetch teams");
     } catch (error) {
-      console.error("Error fetching teams:", error);
+      const errorMsg = error instanceof Error ? error.message : "Unknown error";
+      console.error("Failed to fetch teams from MongoDB:", errorMsg);
       return {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: errorMsg,
         data: [],
       };
     }
@@ -91,27 +122,32 @@ class MongoDBService {
    */
   async getStartups() {
     try {
+      const isHealthy = await this.healthCheck();
+      if (!isHealthy) {
+        throw new Error(
+          "Backend API not available. Make sure backend server is running on " +
+          API_BASE_URL
+        );
+      }
+
       const response = await this.axiosInstance.get<MongoDBResponse<any>>(
         "/api/startups"
       );
-      
+
       if (response.data.success && response.data.data) {
         return {
           success: true,
           data: response.data.data,
         };
       }
-      
-      return {
-        success: false,
-        error: "Failed to fetch startups",
-        data: [],
-      };
+
+      throw new Error(response.data.error || "Failed to fetch startups");
     } catch (error) {
-      console.error("Error fetching startups:", error);
+      const errorMsg = error instanceof Error ? error.message : "Unknown error";
+      console.error("Failed to fetch startups from MongoDB:", errorMsg);
       return {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: errorMsg,
         data: [],
       };
     }
@@ -122,41 +158,34 @@ class MongoDBService {
    */
   async getItHubs() {
     try {
+      const isHealthy = await this.healthCheck();
+      if (!isHealthy) {
+        throw new Error(
+          "Backend API not available. Make sure backend server is running on " +
+          API_BASE_URL
+        );
+      }
+
       const response = await this.axiosInstance.get<MongoDBResponse<any>>(
         "/api/it-hubs"
       );
-      
+
       if (response.data.success && response.data.data) {
         return {
           success: true,
           data: response.data.data,
         };
       }
-      
-      return {
-        success: false,
-        error: "Failed to fetch IT hubs",
-        data: [],
-      };
-    } catch (error) {
-      console.error("Error fetching IT hubs:", error);
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
-        data: [],
-      };
-    }
-  }
 
-  /**
-   * Health check - verify API is running
-   */
-  async healthCheck() {
-    try {
-      const response = await this.axiosInstance.get("/health");
-      return response.status === 200;
-    } catch {
-      return false;
+      throw new Error(response.data.error || "Failed to fetch IT hubs");
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : "Unknown error";
+      console.error("Failed to fetch IT hubs from MongoDB:", errorMsg);
+      return {
+        success: false,
+        error: errorMsg,
+        data: [],
+      };
     }
   }
 
@@ -165,6 +194,13 @@ class MongoDBService {
    */
   getApiUrl(): string {
     return API_BASE_URL;
+  }
+
+  /**
+   * Get API status
+   */
+  isConnected(): boolean {
+    return this.isApiAvailable;
   }
 }
 

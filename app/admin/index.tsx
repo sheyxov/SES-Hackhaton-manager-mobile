@@ -11,8 +11,8 @@ export default function AdminDashboard() {
   const showCreateHackathon = canCreateHackathon(roleSlug);
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-900 p-6">
-      <Text className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-6">
+    <View className="flex-1 bg-slate-50 p-6">
+      <Text className="text-lg font-semibold text-slate-700 mb-6">
         İdarəetmə paneli
       </Text>
       {showCreateHackathon && (
@@ -29,7 +29,7 @@ export default function AdminDashboard() {
       {showHackathons && (
         <TouchableOpacity
           onPress={() => router.push("/admin/hackathons")}
-          className="mb-4 rounded-xl bg-slate-800 dark:bg-slate-700 p-4"
+          className="mb-4 rounded-xl bg-slate-800 p-4"
         >
           <Text className="text-white font-semibold">Hackathonlar</Text>
           <Text className="text-slate-300 text-sm mt-1">
@@ -40,7 +40,7 @@ export default function AdminDashboard() {
       {showUsers && (
         <TouchableOpacity
           onPress={() => router.push("/admin/users")}
-          className="mb-4 rounded-xl bg-slate-800 dark:bg-slate-700 p-4"
+          className="mb-4 rounded-xl bg-slate-800 p-4"
         >
           <Text className="text-white font-semibold">İstifadəçilər</Text>
           <Text className="text-slate-300 text-sm mt-1">

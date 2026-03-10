@@ -52,19 +52,19 @@ export default function HubScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <View className="flex-1 items-center justify-center bg-slate-50">
         <ActivityIndicator size="large" color="#3b82f6" />
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-900">
+    <View className="flex-1 bg-slate-50">
       <View className="px-4 pt-2 pb-4">
-        <Text className="text-lg font-semibold text-slate-900 dark:text-white">
+        <Text className="text-lg font-semibold text-slate-900">
           {hubTitle}
         </Text>
-        <Text className="text-sm text-slate-600 dark:text-slate-400">
+        <Text className="text-sm text-slate-600">
           {hubSubtitle}
         </Text>
       </View>
@@ -78,13 +78,13 @@ export default function HubScreen() {
         renderItem={({ item }) => (
           <TouchableOpacity
             onPress={() => router.push(`/startup/${item.id}`)}
-            className="mb-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"
+            className="mb-3 rounded-xl border border-slate-200 bg-white p-4"
             activeOpacity={0.8}
           >
-            <Text className="text-base font-semibold text-slate-900 dark:text-white">
+            <Text className="text-base font-semibold text-slate-900">
               {item.name}
             </Text>
-            <Text className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <Text className="mt-1 text-xs text-slate-500">
               Startup ID: {item.id.slice(0, 8)}…
             </Text>
             {item.stage ? (
@@ -93,7 +93,7 @@ export default function HubScreen() {
           </TouchableOpacity>
         )}
         ListEmptyComponent={
-          <Text className="py-8 text-center text-slate-500 dark:text-slate-400">
+          <Text className="py-8 text-center text-slate-500">
             No startup profiles yet.
           </Text>
         }

@@ -61,14 +61,14 @@ export default function AdminHackathonsScreen() {
   if (!canEdit) return null;
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <View className="flex-1 items-center justify-center bg-slate-50">
         <ActivityIndicator size="large" color="#3b82f6" />
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-900">
+    <View className="flex-1 bg-slate-50">
       {canCreate && (
         <TouchableOpacity
           onPress={() => router.push("/admin/hackathon/edit/new")}
@@ -85,12 +85,12 @@ export default function AdminHackathonsScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />
         }
         renderItem={({ item }) => (
-          <View className="mb-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
-            <Text className="font-semibold text-slate-900 dark:text-white">{item.name}</Text>
+          <View className="mb-3 rounded-xl border border-slate-200 bg-white p-4">
+            <Text className="font-semibold text-slate-900">{item.name}</Text>
             {item.location ? (
-              <Text className="mt-1 text-sm text-slate-500 dark:text-slate-400">📍 {item.location}</Text>
+              <Text className="mt-1 text-sm text-slate-500">📍 {item.location}</Text>
             ) : null}
-            <Text className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <Text className="mt-1 text-xs text-slate-500">
               {new Date(item.start_date).toLocaleDateString()} – {new Date(item.end_date).toLocaleDateString()}
             </Text>
             <View className="mt-3 flex-row gap-2">
@@ -112,7 +112,7 @@ export default function AdminHackathonsScreen() {
           </View>
         )}
         ListEmptyComponent={
-          <Text className="py-8 text-center text-slate-500 dark:text-slate-400">Hackathon yoxdur.</Text>
+          <Text className="py-8 text-center text-slate-500">Hackathon yoxdur.</Text>
         }
       />
     </View>

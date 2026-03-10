@@ -41,7 +41,7 @@ EXPO_PUBLIC_MONGODB_URI=mongodb+srv://...
 EXPO_PUBLIC_API_URL=http://172.17.0.1:3000
 ```
 
-### 3. Setup MongoDB Backend
+### 3. Setup MongoDB Backend with Mongoose
 
 In a separate terminal:
 ```bash
@@ -52,7 +52,20 @@ npm start
 
 The backend will connect to MongoDB Atlas and serve API endpoints on `http://localhost:3000`.
 
-See [MONGODB_SETUP.md](./MONGODB_SETUP.md) for detailed configuration.
+**What's Set Up:**
+- ✅ **Mongoose ODM** for schema validation and type safety
+- ✅ **5 Models**: Hackathon, Team, Startup, User, ITHub
+- ✅ **6 REST API Endpoints** for reading data
+- ✅ **Automatic timestamps** (createdAt, updatedAt) on all models
+- ✅ **Connection pooling** and error handling
+
+**Test the Connection:**
+```bash
+cd backend
+node test-connection.js  # Verify connection and count documents
+```
+
+See [MONGOOSE_SETUP.md](./MONGOOSE_SETUP.md) for detailed configuration, model schemas, and examples.
 
 ### 4. Start the mobile app
 ```bash
@@ -136,8 +149,9 @@ The app has 5 main tabs:
 ## Database
 
 - **SQLite** (`expo-sqlite`): Local data persistence for user profiles, hackathons, startups, and evaluations
+- **MongoDB Atlas**: Backend database for Hackathons, Teams, Startups, Users, and IT Hubs
+- **Mongoose**: ODM (Object Data Modeling) for MongoDB with schema validation
 - **AsyncStorage**: Small data caching (tokens, preferences)
-- No backend server needed – app runs completely offline except for Gemini API calls
 
 ## Security
 

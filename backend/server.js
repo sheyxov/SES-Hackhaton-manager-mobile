@@ -1,39 +1,20 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { MongoClient } = require('mongodb');
+const { connectDB, disconnectDB } = require('./config/database');
+
+// Import models
+const Hackathon = require('./models/Hackathon');
+const Team = require('./models/Team');
+const Startup = require('./models/Startup');
+const ITHub = require('./models/ITHub');
+const User = require('./models/User');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://12535_db_user:u3LuRzXk9yYziGuG@cluster0.zqjzh1y.mongodb.net/hackathon_db?retryWrites=true&w=majority';
 
 app.use(cors());
 app.use(express.json());
-
-let mongoClient;
-
-// Initialize MongoDB connection
-async function connectMongo() {
-  if (mongoClient) return mongoClient;
-  
-  try {
-    mongoClient = new MongoClient(MONGO_URI);
-    await mongoClient.connect();
-    console.log('✅ Connected to MongoDB');
-    return mongoClient;
-  } catch (error) {
-    console.error('❌ MongoDB connection error:', error);
-    throw error;
-  }
-}
-
-// Get MongoDB database
-function getDb() {
-  if (!mongoClient) {
-    throw new Error('MongoDB not connected');
-  }
-  return mongoClient.db('hackathon_db');
-}
 
 // Health check endpoint
 app.get('/health', (req, res) => {
@@ -43,22 +24,10 @@ app.get('/health', (req, res) => {
 // Get all hackathons
 app.get('/api/hackathons', async (req, res) => {
   try {
-    const db = getDb();
-    const hackathons = await db.collection('hackathons').find({}).toArray();
+    const hackathons = await Hackathon.find();
     res.json({
       success: true,
-      data: hackathons.map(h => ({
-        id: h._id?.toString() || h.id,
-        name: h.name || 'Hackathon',
-        description: h.description || '',
-        location: h.location || '',
-        start_date: h.start_date,
-        end_date: h.end_date,
-        latitude: h.latitude,
-        longitude: h.longitude,
-        icon_url: h.icon_url || '🏆',
-        ...h
-      }))
+      data: hackathons
     });
   } catch (error) {
     console.error('Error fetching hackathons:', error);
@@ -72,19 +41,7 @@ app.get('/api/hackathons', async (req, res) => {
 // Get single hackathon by ID
 app.get('/api/hackathons/:id', async (req, res) => {
   try {
-    const db = getDb();
-    const { ObjectId } = require('mongodb');
-    
-    let hackathon;
-    try {
-      hackathon = await db.collection('hackathons').findOne({
-        _id: new ObjectId(req.params.id)
-      });
-    } catch {
-      hackathon = await db.collection('hackathons').findOne({
-        id: req.params.id
-      });
-    }
+    const hackathon = await Hackathon.findById(req.params.id);
     
     if (!hackathon) {
       return res.status(404).json({
@@ -95,10 +52,7 @@ app.get('/api/hackathons/:id', async (req, res) => {
     
     res.json({
       success: true,
-      data: {
-        id: hackathon._id?.toString() || hackathon.id,
-        ...hackathon
-      }
+      data: hackathon
     });
   } catch (error) {
     console.error('Error fetching hackathon:', error);
@@ -112,8 +66,7 @@ app.get('/api/hackathons/:id', async (req, res) => {
 // Get all teams
 app.get('/api/teams', async (req, res) => {
   try {
-    const db = getDb();
-    const teams = await db.collection('teams').find({}).toArray();
+    const teams = await Team.find().populate('members hackathon_id');
     res.json({
       success: true,
       data: teams
@@ -130,8 +83,7 @@ app.get('/api/teams', async (req, res) => {
 // Get all startups
 app.get('/api/startups', async (req, res) => {
   try {
-    const db = getDb();
-    const startups = await db.collection('startups').find({}).toArray();
+    const startups = await Startup.find().populate('founder_id');
     res.json({
       success: true,
       data: startups
@@ -148,8 +100,7 @@ app.get('/api/startups', async (req, res) => {
 // Get all IT hubs
 app.get('/api/it-hubs', async (req, res) => {
   try {
-    const db = getDb();
-    const hubs = await db.collection('it_hubs').find({}).toArray();
+    const hubs = await ITHub.find();
     res.json({
       success: true,
       data: hubs
@@ -166,7 +117,7 @@ app.get('/api/it-hubs', async (req, res) => {
 // Start server
 async function startServer() {
   try {
-    await connectMongo();
+    await connectDB();
     app.listen(PORT, () => {
       console.log(`🚀 Backend server running on http://localhost:${PORT}`);
       console.log(`📝 API endpoints:`);
@@ -188,9 +139,6 @@ startServer();
 // Graceful shutdown
 process.on('SIGINT', async () => {
   console.log('\n📴 Shutting down...');
-  if (mongoClient) {
-    await mongoClient.close();
-    console.log('✅ MongoDB connection closed');
-  }
+  await disconnectDB();
   process.exit(0);
 });

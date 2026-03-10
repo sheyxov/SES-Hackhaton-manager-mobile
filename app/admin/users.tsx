@@ -91,14 +91,14 @@ export default function AdminUsersScreen() {
   if (!canManageUsers(roleSlug)) return null;
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <View className="flex-1 items-center justify-center bg-slate-50">
         <ActivityIndicator size="large" color="#3b82f6" />
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-900">
+    <View className="flex-1 bg-slate-50">
       <FlatList
         data={profiles}
         keyExtractor={(item) => item.id}
@@ -107,14 +107,14 @@ export default function AdminUsersScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />
         }
         renderItem={({ item }) => (
-          <View className="mb-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
-            <Text className="font-semibold text-slate-900 dark:text-white">
+          <View className="mb-3 rounded-xl border border-slate-200 bg-white p-4">
+            <Text className="font-semibold text-slate-900">
               {item.email || "—"}
             </Text>
             {item.full_name ? (
-              <Text className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.full_name}</Text>
+              <Text className="mt-1 text-sm text-slate-500">{item.full_name}</Text>
             ) : null}
-            <Text className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <Text className="mt-1 text-xs text-slate-500">
               Rol: {ROLE_DISPLAY_NAMES[item.role_slug] ?? item.role_slug}
             </Text>
             <View className="mt-3 flex-row gap-2">
@@ -134,14 +134,14 @@ export default function AdminUsersScreen() {
           </View>
         )}
         ListEmptyComponent={
-          <Text className="py-8 text-center text-slate-500 dark:text-slate-400">İstifadəçi yoxdur.</Text>
+          <Text className="py-8 text-center text-slate-500">İstifadəçi yoxdur.</Text>
         }
       />
 
       <Modal visible={!!editingId} transparent animationType="fade">
         <View className="flex-1 justify-center bg-black/50 p-6">
-          <View className="rounded-2xl bg-white p-6 dark:bg-slate-800">
-            <Text className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Rolu seç</Text>
+          <View className="rounded-2xl bg-white p-6">
+            <Text className="mb-4 text-lg font-semibold text-slate-900">Rolu seç</Text>
             {roles.map((r) => (
               <TouchableOpacity
                 key={r.id}
@@ -149,10 +149,10 @@ export default function AdminUsersScreen() {
                 className={`mb-2 rounded-lg border p-3 ${
                   selectedRoleId === r.id
                     ? "border-primary bg-primary/10"
-                    : "border-slate-200 dark:border-slate-600"
+                    : "border-slate-200"
                 }`}
               >
-                <Text className="text-slate-900 dark:text-white">{r.name}</Text>
+                <Text className="text-slate-900">{r.name}</Text>
               </TouchableOpacity>
             ))}
             <View className="mt-4 flex-row gap-2">
