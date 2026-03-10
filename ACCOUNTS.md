@@ -4,12 +4,12 @@ Aşağıdakı hesablar hər rol növü üçün ayrı mail və parolla yaradılı
 
 | Rol | Email | Parol | İzah |
 |-----|--------|--------|------|
-| **Super Admin** | superadmin@ses.az | super123 | Bütün istifadəçilər və hackathonlar üzrə tam idarəetmə |
-| **Admin** | admin@ses.az | admin123 | Yalnız hackathon **adlarını** redaktə edə bilər |
-| **Startap iştirakçısı** | startup@ses.az | startup123 | Komandalara qatılmaq, startap yaratmaq |
-| **İnvestor** | investor@ses.az | investor123 | Hub-da startapları görmək, qiymətləndirmək |
-| **İT Şirkət** | itcompany@ses.az | itcompany123 | Hub-a daxil olmaq, ekosistemə qoşulmaq |
-| **Təşkilatçı** | organizer@ses.az | organizer123 | Yeni hackathon yaratmaq, xəritədə yer seçmək, bio əlavə etmək |
+| **Super Admin** | superadmin@gmail.com | super123 | Bütün istifadəçilər və hackathonlar üzrə tam idarəetmə |
+| **Admin** | admin@gmail.com | admin123 | Yalnız hackathon **adlarını** redaktə edə bilər |
+| **Startap iştirakçısı** | startup@gmail.com | startup123 | Komandalara qatılmaq, startap yaratmaq |
+| **İnvestor** | investor@gmail.com | investor123 | Hub-da startapları görmək, qiymətləndirmək |
+| **İT Şirkət** | itcompany@gmail.com | itcompany123 | Hub-a daxil olmaq, ekosistemə qoşulmaq |
+| **Təşkilatçı** | organizer@gmail.com | organizer123 | Yeni hackathon yaratmaq, xəritədə yer seçmək, bio əlavə etmək |
 
 ---
 
